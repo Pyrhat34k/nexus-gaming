@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nexus Gaming | Communauté Gaming</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #070812;
+    color: white;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(7,8,18,0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #8b5cf6;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul a {
+    color: #bbb;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: #22d3ee;
+}
+
+.discord {
+    background: linear-gradient(135deg,#8b5cf6,#ec4899);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+    background:
+        radial-gradient(circle at 20% 30%,rgba(139,92,246,.25),transparent 30%),
+        radial-gradient(circle at 80% 20%,rgba(34,211,238,.15),transparent 30%);
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: rgba(139,92,246,.12);
+    border: 1px solid rgba(139,92,246,.4);
+    color: #c4b5fd;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(55px,9vw,110px);
+    line-height: .9;
+    margin: 30px 0;
+    letter-spacing: -5px;
+}
+
+.gradient {
+    background: linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #999fb5;
+    font-size: 18px;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.primary {
+    background: linear-gradient(135deg,#8b5cf6,#ec4899);
+}
+
+.secondary {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 100px 7%;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.title small {
+    color: #22d3ee;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.title h2 {
+    font-size: 45px;
+    margin: 10px 0;
+}
+
+.title p {
+    color: #999fb5;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.stat {
+    text-align: center;
+    padding: 30px;
+    border-radius: 18px;
+    background: rgba(20,24,45,.8);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.stat h3 {
+    color: #22d3ee;
+    font-size: 35px;
+}
+
+.stat p {
+    color: #999fb5;
+}
+
+/* COMMUNITY */
+
+.community {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.community h2 {
+    font-size: 55px;
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.community p {
+    color: #999fb5;
+    line-height: 1.8;
+}
+
+.features {
+    margin-top: 25px;
+    display: grid;
+    gap: 15px;
+}
+
+.feature {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.feature p {
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.visual {
+    height: 400px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle,#8b5cf655,transparent 40%),
+        linear-gradient(145deg,#151936,#090b17);
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.controller {
+    font-size: 120px;
+    filter: drop-shadow(0 0 35px #8b5cf6);
+}
+
+/* GAMES */
+
+.games {
+    background: rgba(255,255,255,.015);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.card {
+    background: rgba(20,24,45,.8);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #8b5cf6;
+}
+
+.game-image {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    background:
+        radial-gradient(circle,#8b5cf655,transparent 60%),
+        #0d1020;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content p {
+    color: #999fb5;
+    margin-top: 5px;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: #67e8f9;
+    background: rgba(34,211,238,.1);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* EVENTS */
+
+.event-date {
+    color: #22d3ee;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.event-btn {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    padding: 11px;
+    border-radius: 10px;
+    background: rgba(139,92,246,.15);
+    color: #c4b5fd;
+    font-weight: bold;
+}
+
+/* TEAM */
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.person {
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 20px;
+    background: rgba(20,24,45,.8);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    margin: auto;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    background: linear-gradient(135deg,#8b5cf655,#22d3ee33);
+}
+
+.role {
+    color: #22d3ee;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.person p {
+    color: #999fb5;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* RULES */
+
+.rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.rule {
+    padding: 22px;
+    background: rgba(20,24,45,.8);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 15px;
+}
+
+.rule span {
+    color: #a78bfa;
+    font-weight: bold;
+}
+
+.rule p {
+    color: #999fb5;
+    margin-top: 7px;
+}
+
+/* CTA */
+
+.cta {
+    margin: 50px auto 100px;
+    width: 85%;
+    padding: 80px 25px;
+    text-align: center;
+    border-radius: 30px;
+    background:
+        radial-gradient(circle,#8b5cf633,transparent 55%),
+        #0e1122;
+    border: 1px solid rgba(139,92,246,.3);
+}
+
+.cta h2 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #999fb5;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 7%;
+    border-top: 1px solid rgba(255,255,255,.08);
+    color: #777d96;
+    display: flex;
+    justify-content: space-between;
+}
+
+footer strong {
+    color: white;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+
+    nav ul {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .community {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .team {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+
+    section {
+        padding: 70px 6%;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+
+    .stats,
+    .cards,
+    .team,
+    .rules {
+        grid-template-columns: 1fr;
+    }
+
+    .community h2 {
+        font-size: 40px;
+    }
+
+    .cta h2 {
+        font-size: 40px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">
+NEXUS <span>GAMING</span>
+</div>
+
+<ul>
+<li><a href="#accueil">Accueil</a></li>
+<li><a href="#communaute">Communauté</a></li>
+<li><a href="#jeux">Jeux</a></li>
+<li><a href="#events">Événements</a></li>
+<li><a href="#equipe">Équipe</a></li>
+<li><a href="#reglement">Règlement</a></li>
+</ul>
+
+<a class="discord"
+href="https://discord.gg/TON-SERVEUR"
+target="_blank">
+Discord
+</a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="accueil">
+
+<div class="hero-content">
+
+<div class="badge">
+⚡ COMMUNAUTÉ GAMING FRANCOPHONE
+</div>
+
+<h1>
+JOUE.<br>
+<span class="gradient">PARTAGE.</span><br>
+GAGNE.
+</h1>
+
+<p>
+Bienvenue sur Nexus Gaming.
+Une communauté où les joueurs se retrouvent,
+jouent ensemble et participent à des événements.
+</p>
+
+<div class="buttons">
+
+<a class="btn primary"
+href="https://discord.gg/TON-SERVEUR"
+target="_blank">
+🎮 Rejoindre Discord
+</a>
+
+<a class="btn secondary" href="#communaute">
+Découvrir la communauté
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section>
+
+<div class="stats">
+
+<div class="stat">
+<h3>2 500+</h3>
+<p>Membres</p>
+</div>
+
+<div class="stat">
+<h3>12</h3>
+<p>Jeux actifs</p>
+</div>
+
+<div class="stat">
+<h3>35+</h3>
+<p>Événements</p>
+</div>
+
+<div class="stat">
+<h3>24/7</h3>
+<p>Communauté active</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- COMMUNAUTE -->
+
+<section id="communaute">
+
+<div class="community">
+
+<div>
+
+<div class="badge">
+NOTRE COMMUNAUTÉ
+</div>
+
+<h2>
+PLUS QU'UN
+<span class="gradient">SERVEUR.</span>
+</h2>
+
+<p>
+Nexus Gaming rassemble les passionnés de jeux vidéo
+dans une communauté conviviale, active et respectueuse.
+Trouve des coéquipiers, participe à nos événements
+et rencontre de nouveaux joueurs.
+</p>
+
+<div class="features">
+
+<div class="feature">
+<strong>🎮 Trouve tes coéquipiers</strong>
+<p>
+Joue avec des personnes qui partagent tes jeux préférés.
+</p>
+</div>
+
+<div class="feature">
+<strong>🏆 Participe aux événements</strong>
+<p>
+Tournois, compétitions et soirées communautaires.
+</p>
+</div>
+
+<div class="feature">
+<strong>💬 Fais partie du groupe</strong>
+<p>
+Discute, partage tes clips et rencontre la communauté.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="visual">
+<div class="controller">🎮</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- JEUX -->
+
+<section class="games" id="jeux">
+
+<div class="title">
+
+<small>NOS JEUX</small>
+
+<h2>JOUE À TES JEUX PRÉFÉRÉS</h2>
+
+<p>
+Retrouve des joueurs sur les jeux les plus populaires.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+
+<div class="game-image">
+🔫
+</div>
+
+<div class="card-content">
+<h3>Valorant</h3>
+<p>FPS compétitif</p>
+<span class="tag">Communauté active</span>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="game-image">
+⛏️
+</div>
+
+<div class="card-content">
+<h3>Minecraft</h3>
+<p>Survie & créativité</p>
+<span class="tag">Communauté active</span>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="game-image">
+🚗
+</div>
+
+<div class="card-content">
+<h3>Rocket League</h3>
+<p>Football automobile</p>
+<span class="tag">Communauté active</span>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="game-image">
+⚔️
+</div>
+
+<div class="card-content">
+<h3>Fortnite</h3>
+<p>Battle Royale</p>
+<span class="tag">Communauté active</span>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="game-image">
+🌆
+</div>
+
+<div class="card-content">
+<h3>GTA V</h3>
+<p>Roleplay & fun</p>
+<span class="tag">Communauté active</span>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="game-image">
+🧙
+</div>
+
+<div class="card-content">
+<h3>League of Legends</h3>
+<p>MOBA compétitif</p>
+<span class="tag">Communauté active</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- EVENEMENTS -->
+
+<section id="events">
+
+<div class="title">
+
+<small>COMPÉTITION</small>
+
+<h2>PROCHAINS ÉVÉNEMENTS</h2>
+
+<p>
+Rejoins les prochains événements de la communauté.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="card-content">
+
+<div class="event-date">
+24 AOÛT 2026
+</div>
+
+<h3>Valorant Night</h3>
+
+<p>
+Tournoi communautaire 5v5.
+</p>
+
+<a class="event-btn"
+href="https://discord.gg/TON-SERVEUR"
+target="_blank">
+Participer
+</a>
+
+</div>
+</div>
+
+
+<div class="card">
+<div class="card-content">
+
+<div class="event-date">
+30 AOÛT 2026
+</div>
+
+<h3>Rocket League Cup</h3>
+
+<p>
+Tournoi 3v3 pour tous les niveaux.
+</p>
+
+<a class="event-btn"
+href="https://discord.gg/TON-SERVEUR"
+target="_blank">
+Participer
+</a>
+
+</div>
+</div>
+
+
+<div class="card">
+<div class="card-content">
+
+<div class="event-date">
+6 SEPTEMBRE 2026
+</div>
+
+<h3>Soirée Communautaire</h3>
+
+<p>
+Une soirée pour jouer tous ensemble.
+</p>
+
+<a class="event-btn"
+href="https://discord.gg/TON-SERVEUR"
+target="_blank">
+Participer
+</a>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- EQUIPE -->
+
+<section id="equipe">
+
+<div class="title">
+
+<small>LE STAFF</small>
+
+<h2>NOTRE ÉQUIPE</h2>
+
+<p>
+Les personnes qui font vivre la communauté.
+</p>
+
+</div>
+
+
+<div class="team">
+
+<div class="person">
+
+<div class="avatar">
+👑
+</div>
+
+<h3>Alex</h3>
+
+<div class="role">
+FONDATEUR
+</div>
+
+<p>
+Direction de la communauté.
+</p>
+
+</div>
+
+
+<div class="person">
+
+<div class="avatar">
+🛡️
+</div>
+
+<h3>Shadow</h3>
+
+<div class="role">
+ADMINISTRATEUR
+</div>
+
+<p>
+Gestion du serveur.
+</p>
+
+</div>
+
+
+<div class="person">
+
+<div class="avatar">
+🔨
+</div>
+
+<h3>Neko</h3>
+
+<div class="role">
+MODÉRATEUR
+</div>
+
+<p>
+Modération et sécurité.
+</p>
+
+</div>
+
+
+<div class="person">
+
+<div class="avatar">
+📣
+</div>
+
+<h3>Vortex</h3>
+
+<div class="role">
+COMMUNITY MANAGER
+</div>
+
+<p>
+Communication et événements.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- REGLEMENT -->
+
+<section id="reglement">
+
+<div class="title">
+
+<small>RÈGLEMENT</small>
+
+<h2>UN ESPACE POUR TOUS</h2>
+
+<p>
+Quelques règles pour garder une communauté agréable.
+</p>
+
+</div>
+
+
+<div class="rules">
+
+<div class="rule">
+<span>01 — RESPECT</span>
+<p>
+Respecte tous les membres de la communauté.
+</p>
+</div>
+
+<div class="rule">
+<span>02 — HARCÈLEMENT</span>
+<p>
+Aucun harcèlement, menace ou comportement toxique.
+</p>
+</div>
+
+<div class="rule">
+<span>03 — PAS DE SPAM</span>
+<p>
+Pas de flood ou de publicité sauvage.
+</p>
+</div>
+
+<div class="rule">
+<span>04 — STAFF</span>
+<p>
+Respecte les décisions de modération.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DISCORD -->
+
+<div class="cta">
+
+<h2>
+PRÊT À NOUS
+<span class="gradient">REJOINDRE ?</span>
+</h2>
+
+<p>
+Rejoins notre Discord et découvre la communauté Nexus Gaming.
+</p>
+
+<div class="buttons">
+
+<a class="btn primary"
+href="https://discord.gg/TON-SERVEUR"
+target="_blank">
+💬 REJOINDRE DISCORD
+</a>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div>
+© 2026 <strong>NEXUS GAMING</strong>
+</div>
+
+<div>
+Communauté gaming francophone 🎮
+</div>
+
+</footer>
+
+</body>
+</html>S
